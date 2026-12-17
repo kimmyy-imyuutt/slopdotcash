@@ -57,4 +57,13 @@ describe("publish-skill blank metadata", () => {
     expect(skill.author).toBe("Ada");
     expect(skill.version).toBe("1.2.3");
   });
+
+  test("reads an invisible-only author and version as absent", async () => {
+    const quoted = await validateWithMetadata(['  author: "\u200b"', '  version: "\u2060"']);
+    expect(quoted.author).toBeNull();
+    expect(quoted.version).toBeNull();
+    const unquoted = await validateWithMetadata(["  author: \u200b", "  version: \u2060"]);
+    expect(unquoted.author).toBeNull();
+    expect(unquoted.version).toBeNull();
+  });
 });
