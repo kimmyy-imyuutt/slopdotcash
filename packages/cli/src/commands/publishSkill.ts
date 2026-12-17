@@ -293,14 +293,16 @@ function parseFrontmatter(rawContent: string): FrontmatterResult {
   }
 
   const author = metadata.get("author")?.trim();
+  const visibleAuthor = author?.replace(/[\p{Cc}\p{Co}\p{Cs}\p{Zl}\p{Zp}\p{Cf}\u2800\u3164\uffa0\u115f\u1160]/gu, "").trim();
   const version = metadata.get("version")?.trim();
+  const visibleVersion = version?.replace(/[\p{Cc}\p{Co}\p{Cs}\p{Zl}\p{Zp}\p{Cf}\u2800\u3164\uffa0\u115f\u1160]/gu, "").trim();
   return {
     ok: true,
     frontmatter: {
       name,
       description,
-      author: author === undefined || author === "" ? null : author,
-      version: version === undefined || version === "" ? null : version,
+      author: author === undefined || visibleAuthor === undefined || visibleAuthor === "" ? null : author,
+      version: version === undefined || visibleVersion === undefined || visibleVersion === "" ? null : version,
     },
   };
 }
